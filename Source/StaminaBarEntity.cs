@@ -263,7 +263,11 @@ public class StaminaBarEntity : Entity {
         }
 
         if (!Player.Dead) stamina = Player.Stamina;
-        currentMaxStamina = (int) (float) (ExtendedVariantsImports.GetCurrentVariantValue?.Invoke("Stamina") ?? Player.ClimbMaxStamina);
+        if (ExtendedVariantsImports.GetCurrentVariantValue is not null) {
+            currentMaxStamina = (int)ExtendedVariantsImports.GetCurrentVariantValue.Invoke("Stamina");
+        } else {
+            currentMaxStamina = Player.ClimbMaxStamina;
+        }
         minStamina = Math.Min(minStamina, stamina);
         
         UpdateAnimations();
