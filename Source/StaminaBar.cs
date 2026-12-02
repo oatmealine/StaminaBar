@@ -13,10 +13,13 @@ public class StaminaBar : EverestModule {
         Instance = this;
     }
 
-    public override void Load() {
-        On.Celeste.Level.LoadLevel += LevelOnLoadLevel;
+    public override void Initialize() {
         typeof(ExtendedVariantsImports).ModInterop();
         typeof(GravityHelperImports).ModInterop();
+    }
+
+    public override void Load() {
+        On.Celeste.Level.LoadLevel += LevelOnLoadLevel;
     }
 
     public override void Unload() {
