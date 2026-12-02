@@ -268,6 +268,7 @@ public class StaminaBarEntity : Entity {
         } else {
             currentMaxStamina = Player.ClimbMaxStamina;
         }
+        if (SaveData.Instance.Assists.InfiniteStamina) stamina = currentMaxStamina;
         minStamina = Math.Min(minStamina, stamina);
         
         UpdateAnimations();
