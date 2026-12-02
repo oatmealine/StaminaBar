@@ -9,11 +9,6 @@ public class StaminaBar : EverestModule {
     public override Type SettingsType => typeof(StaminaBarSettings);
     public static StaminaBarSettings Settings => (StaminaBarSettings)Instance._Settings;
 
-    public static EverestModuleMetadata MotionSmoothingMod = new() {
-        Name = "MotionSmoothing",
-        Version = new Version(1, 1 ,1)
-    };
-
     public StaminaBar() {
         Instance = this;
     }
@@ -21,6 +16,7 @@ public class StaminaBar : EverestModule {
     public override void Load() {
         On.Celeste.Level.LoadLevel += LevelOnLoadLevel;
         typeof(ExtendedVariantsImports).ModInterop();
+        typeof(GravityHelperImports).ModInterop();
     }
 
     public override void Unload() {

@@ -365,7 +365,7 @@ public class StaminaBarEntity : Entity {
             m *= translate(12, 80);
         } else {
             m *= scale(offset);
-            m *= translate(0f, -50f); // center it on the player
+            m *= translate(0f, GravityHelperImports.IsPlayerInverted?.Invoke() ?? false ? 50f : -50f); // center it on the player
             m *= scale(level.Zoom);
             m *= translate(playerPos);
         }
